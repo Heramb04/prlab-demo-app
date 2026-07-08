@@ -13,3 +13,4 @@ that's ArgoCD's job, pulling from the platform repo. See
 for why.
 
 Status: not yet built — arrives in Phase 1 of the platform build.
+<!-- test 2: verifying full prune (namespace + PVC retention fix) -->
