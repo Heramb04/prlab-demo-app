@@ -13,3 +13,5 @@ that's ArgoCD's job, pulling from the platform repo. See
 for why.
 
 Status: not yet built — arrives in Phase 1 of the platform build.
+
+<!-- test: verifying ArgoCD ApplicationSet PR generator end-to-end -->
