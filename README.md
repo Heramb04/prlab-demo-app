@@ -14,3 +14,4 @@ for why.
 
 Status: live. Open a PR here and ArgoCD stands up a full preview
 environment automatically — see the platform repo's README for the flow.
+<!-- phase 4 acceptance: preview on karpenter spot node -->
