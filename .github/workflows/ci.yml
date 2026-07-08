@@ -22,13 +22,17 @@ jobs:
       - name: Compute image tag
         id: tag
         run: |
-          SHORT_SHA=$(git rev-parse --short=8 HEAD)
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            echo "tag=pr-${{ github.event.pull_request.number }}-${SHORT_SHA}" >> "$GITHUB_OUTPUT"
+            # Full SHA, not a locally-computed short one: ArgoCD's
+            # ApplicationSet Pull Request generator independently derives
+            # its own {{head_sha}} template var from the GitHub API. Any
+            # locally-truncated short-sha risks a length mismatch against
+            # whatever ArgoCD computes; the full SHA from the event
+            # payload is unambiguous and guaranteed to match.
+            echo "tag=pr-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}" >> "$GITHUB_OUTPUT"
           else
-            echo "tag=sha-${SHORT_SHA}" >> "$GITHUB_OUTPUT"
+            echo "tag=sha-$(git rev-parse --short=8 HEAD)" >> "$GITHUB_OUTPUT"
           fi
-          echo "sha=${SHORT_SHA}" >> "$GITHUB_OUTPUT"
 
       - name: Configure AWS credentials (OIDC, no stored keys)
         uses: aws-actions/configure-aws-credentials@v4
