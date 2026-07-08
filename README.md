@@ -12,4 +12,5 @@ that's ArgoCD's job, pulling from the platform repo. See
 [prlab-infra/docs/architecture.md](https://github.com/Heramb04/prlab/blob/main/docs/architecture.md)
 for why.
 
-Status: not yet built — arrives in Phase 1 of the platform build.
+Status: live. Open a PR here and ArgoCD stands up a full preview
+environment automatically — see the platform repo's README for the flow.
